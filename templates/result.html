@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Prediction Result</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+
+.container{
+    width:500px;
+    background:white;
+    padding:40px;
+    border-radius:15px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.3);
+    text-align:center;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+h2{
+    color:#333;
+    margin-bottom:20px;
+}
+
+.result{
+    font-size:22px;
+    margin-top:20px;
+}
+
+button{
+    margin-top:30px;
+    padding:12px 28px;
+    background:#007BFF;
+    color:white;
+    border:none;
+    font-size:15px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#0056b3;
+    transform:scale(1.05);
+}
+
+.green{
+    color:#28a745;
+    font-weight:bold;
+    font-size:20px;
+}
+
+.red{
+    color:#dc3545;
+    font-weight:bold;
+    font-size:20px;
+}
+
+.suspended-box{
+    border:2px solid #dc3545;
+    background:#fff5f5;
+    padding:20px;
+    border-radius:10px;
+    margin-top:15px;
+}
+
+.suspended-box p{
+    margin:5px 0;
+    font-size:15px;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Cyberbullying Detection Result</h2>
+
+{% if suspended %}
+
+    <h3 class="red">🚫 Account Suspended</h3>
+
+    <div class="suspended-box">
+        <p><b>Name:</b> {{ user.username }}</p>
+        <p><b>Age:</b> {{ user.age }}</p>
+        <p><b>Gender:</b> {{ user.gender }}</p>
+    </div>
+
+    <p style="margin-top:15px;">Too many toxic comments detected.</p>
+
+{% else %}
+
+    {% if result == "Cyberbullying Detected" %}
+        <h3 class="red">⚠️ Cyberbullying Detected</h3>
+    {% else %}
+        <h3 class="green">✅ Not Cyberbullying</h3>
+    {% endif %}
+
+    <a href="/predictpage">
+        <button>Check Another Text</button>
+    </a>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>
